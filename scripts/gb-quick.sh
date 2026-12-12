@@ -12,13 +12,14 @@
 #   --stage    the 1920x1080 stage (scripts/stage.sh, STAGE_DIR, default /tmp/stage-gbq); --rec records it with sound
 #              (wf-recorder video + parec of reefnull.monitor, muxed: OUT/gb-quick.mp4)
 #   --play S   seconds of play back before the end (default: the whole recording, about 30 s)
+# A crash before the first note starts it again (GBQ_RETRIES, default 3).
 # Prints the time of every step from launch; exit status 0 = all steps done and no crash, 3 = crashed, 4 = a step timed out.
 HERE=$(cd "$(dirname "$0")" && pwd)
 APP=${GB_APP:-$HOME/Applications/GarageBand.app/Contents/MacOS/GarageBand}
 PREFIX=${GBQ_PREFIX:-$HOME/.local/share/reef-gbq/prefix}
 REEF=${REEF:-$PREFIX/bin/reef}
 OUT=${TMPDIR:-/tmp}/gb-quick.$(date +%H%M%S)
-MODE=headless REC=0 PLAY=
+MODE=headless REC=0 PLAY= EARLY=1
 while [ $# -gt 0 ]; do
   case $1 in
     --display) MODE=display ;;
@@ -90,7 +91,7 @@ rm -f "$FIFO"; mkfifo "$FIFO"
 REEF_IGNORE_UNRECOGNIZED=1 REEF_KEYS_FIFO="$FIFO" REEF_PRESS="0:Download Later" \
   setsid timeout -s KILL ${GB_TIMEOUT:-170} "$REEF" --stub-missing "$APP" > "$LOG" 2>&1 &
 GB=$!
-exec 3>"$FIFO"   # blocks until GarageBand's wrapper opens the pipe
+exec 3<>"$FIFO"   # read-write: does not wait for the reader (GarageBand may crash before it opens the pipe)
 say "GarageBand started ($REEF, log $LOG)"
 send() { echo "$1" >&3; }
 crashed() {
@@ -118,6 +119,14 @@ PY
       && say "clip $OUT/gb-quick.mp4"
   fi
   [ $MODE = stage ] && sh "$HERE/stage.sh" stop >/dev/null 2>&1
+  # the early crash (an over-release on a dispatch worker in the first seconds, more frequent when the machine is busy):
+  # start again, up to GBQ_RETRIES times, as long as no note was played yet
+  if [ $1 = 3 ] && [ $EARLY = 1 ] && [ ${GBQ_TRY:-0} -lt ${GBQ_RETRIES:-3} ]; then
+    say "crashed before the music: starting GarageBand again"
+    A=; [ $MODE = display ] && A=--display; [ $MODE = stage ] && A=--stage; [ $REC = 1 ] && A="$A --rec"
+    [ -n "$PLAY" ] && A="$A --play $PLAY"
+    GBQ_TRY=$((${GBQ_TRY:-0} + 1)) exec sh "$0" $A --app "$APP" --out "$OUT-again$((${GBQ_TRY:-0} + 1))"
+  fi
   exit $1
 }
 # waitlog PATTERN SECONDS: until the log has a line matching PATTERN
@@ -157,7 +166,7 @@ if [ -n "$PLAY" ]; then   # shorter play back: the last Space (stop) PLAY second
 fi
 send "keys:$KEYS"
 say "K (metronome off), cmd+K (Musical Typing), R (record): the music starts in 3 s (one bar count-in)"
-waitlog "^key: f" 20;                         say "FIRST NOTE"
+waitlog "^key: f" 20;                         say "FIRST NOTE"; EARLY=0
 END=$(echo "$KEYS" | tr ';' '\n' | tail -1 | cut -d: -f1)
 PB=$(echo "$KEYS" | tr ';' '\n' | grep ':Space$' | sed -n 2p | cut -d: -f1)
 [ -n "$PLAY" ] || END=$(echo "$END $PB" | awk '{print $2 + 31}')
