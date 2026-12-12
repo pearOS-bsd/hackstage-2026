@@ -1,6 +1,6 @@
 # Mac creative apps on Linux (HACKSTAGE 2026)
 
-**Challenge:** Tools for Artists & Talents (custom). **Team:** Alexandru Balan, Pear Software and Services (founder of pearOS).
+**Challenge:** Tools for Artists & Talents (custom). **Team:** Alexandru Balan, Pear Software and Services (pearOS).
 
 > **Pe scurt (RO):** în 24 de ore am făcut să ruleze pe Linux aplicații Mac reale pentru artiști: GarageBand (pian, înregistrare, redare),
 > Hype 4 (animații HTML5), QuickTime Player și Photo Booth, fără Mac. Aplicațiile sunt cele originale, nemodificate; noi am scris
