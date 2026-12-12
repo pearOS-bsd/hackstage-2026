@@ -62,6 +62,8 @@ case "$1" in
 8) echo "GarageBand: the hook of a 5GANG song recreated (about 150 BPM, F minor), recorded and played back (about 3 minutes)"
    backdrop; clean_gb
    GB_KEYS="$(python3 "$H/scripts/sos.py" 2>/dev/null)" GB_TIMEOUT=175 sh "$H/scripts/gb-demo.sh" --display ;;
+g) echo "GarageBand quick: each step as soon as the app is ready, the 5GANG hook from about 20 s, recorded and played back (about 90 s)"
+   backdrop; clean_gb; sh "$H/scripts/gb-quick.sh" --display ;;
 a) clip "$H/media/finale-song-recreation-stage.mp4" "GarageBand on Linux" ;;
 b) clip "$H/media/hype-animation.mp4" "Hype 4 on Linux" ;;
 c) clip "$H/media/photobooth-demo.mp4" "Photo Booth on Linux" ;;
@@ -84,6 +86,7 @@ while :; do
   6  Launcher: drag a .app
   7  Terminal backdrop only (fastfetch)
   8  GarageBand: a 5GANG hook recreated (3 min)
+  g  GarageBand quick (live, about 90 s)
   --- instant (recorded clips, start in a second) ---
   a  GarageBand: the song, recorded live (clip)
   b  Hype 4: the animation (clip)
