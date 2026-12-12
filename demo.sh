@@ -1,5 +1,5 @@
 #!/bin/sh
-# One-key demo menu for HACKSTAGE. Run:  sh demo.sh      (or  sh demo.sh 3  to start item 3 at once)
+# One-key demo menu for HACKSTAGE. Run:  sh demo.sh      (or  sh demo.sh a  to start item a at once; a, b, c, s are instant clips)
 # Everything runs on THIS desktop; each item opens the Mac app in a window over a terminal that shows fastfetch.
 H=$(cd "$(dirname "$0")" && pwd)
 APPS=$HOME/Applications
@@ -29,6 +29,18 @@ stop_all() {
   echo "stopped"
 }
 
+# Instant mode: pre-recorded clips of the real demos on this laptop (they start in about a second, with sound).
+clip() {   # clip FILE [TITLE]
+  [ -f "$1" ] || { echo "missing clip: $1"; return 1; }
+  backdrop
+  ffplay -autoexit -loglevel quiet -window_title "${2:-demo}" -x 1500 -y 844 -volume 80 "$1"
+}
+show() {   # all clips, one after the other
+  for f in finale-song-recreation-stage.mp4 hype-animation.mp4 photobooth-demo.mp4; do
+    [ -f "$H/media/$f" ] && clip "$H/media/$f" "$f"
+  done
+}
+
 run() {
 case "$1" in
 1) echo "Hype 4: builds an animation by itself, about 3.5 minutes, then the page opens in Firefox"
@@ -39,16 +51,21 @@ case "$1" in
 3) echo "GarageBand: new project, piano, records C D E F G A B, plays it back (about 2.5 minutes, sound on the speakers)"
    backdrop; sh "$H/scripts/gb-demo.sh" --display ;;
 4) echo "QuickTime Player: plays a video with sound"
+   rm -rf "$HOME"/Library/"Saved Application State"/com.apple.QuickTimePlayerX.savedState
    backdrop; REEF=${REEF_QT:-$HOME/.local/share/reef-apps/prefix/bin/reef}; [ -x "$REEF" ] || REEF=reef
-   env REEF_IGNORE_UNRECOGNIZED=1 "REEF_PRESS=3:Don’t Reopen" "REEF_KEYS=15: /200" "$REEF" --stub-missing "$QT" "$H/demo-media/demo.mp4" ;;
+   env REEF_IGNORE_UNRECOGNIZED=1 "REEF_PRESS=3:Don’t Reopen" "REEF_KEYS=15: /200" "$REEF" --stub-missing "$QT" "${QT_CLIP:-$H/demo-media/sos-recreation-stage.mp4}" ;;
 5) echo "Photo Booth: the camera shows a photo, Effects grid, Comic Book, takes a photo (PB_EFFECT=bw|sepia|pencil|plastic for another)"
-   backdrop; sh "$H/tools/photobooth-demo.sh" "$PB" "$HOME/.local/share/reef-pb/prefix/bin/reef" ;;
+   backdrop; sh "$SRC/tools/photobooth-demo.sh" "$PB" "$HOME/.local/share/reef-pb/prefix/bin/reef" ;;
 6) echo "Launcher: drag a .app onto the window"
    backdrop; python3 "$SRC/tools/launcher/reef-launcher.py" ;;
 7) backdrop ;;
 8) echo "GarageBand: the hook of a 5GANG song recreated (about 150 BPM, F minor), recorded and played back (about 3 minutes)"
    backdrop; clean_gb
    GB_KEYS="$(python3 "$H/scripts/sos.py" 2>/dev/null)" GB_TIMEOUT=175 sh "$H/scripts/gb-demo.sh" --display ;;
+a) clip "$H/media/finale-song-recreation-stage.mp4" "GarageBand on Linux" ;;
+b) clip "$H/media/hype-animation.mp4" "Hype 4 on Linux" ;;
+c) clip "$H/media/photobooth-demo.mp4" "Photo Booth on Linux" ;;
+s) show ;;
 0) stop_all ;;
 *) return 1 ;;
 esac
@@ -67,6 +84,11 @@ while :; do
   6  Launcher: drag a .app
   7  Terminal backdrop only (fastfetch)
   8  GarageBand: a 5GANG hook recreated (3 min)
+  --- instant (recorded clips, start in a second) ---
+  a  GarageBand: the song, recorded live (clip)
+  b  Hype 4: the animation (clip)
+  c  Photo Booth: effects on a photo (clip)
+  s  show: all the clips, one after another
   0  Stop everything
   q  Quit
 M
