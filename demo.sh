@@ -45,6 +45,9 @@ case "$1" in
 6) echo "Launcher: drag a .app onto the window"
    backdrop; python3 "$SRC/tools/launcher/reef-launcher.py" ;;
 7) backdrop ;;
+8) echo "GarageBand: the hook of a 5GANG song recreated (about 150 BPM, F minor), recorded and played back (about 3 minutes)"
+   backdrop; clean_gb
+   GB_KEYS="$(python3 "$H/scripts/sos.py" 2>/dev/null)" GB_TIMEOUT=175 sh "$H/scripts/gb-demo.sh" --display ;;
 0) stop_all ;;
 *) return 1 ;;
 esac
@@ -62,6 +65,7 @@ while :; do
   5  Photo Booth: camera and effects
   6  Launcher: drag a .app
   7  Terminal backdrop only (fastfetch)
+  8  GarageBand: a 5GANG hook recreated (3 min)
   0  Stop everything
   q  Quit
 M

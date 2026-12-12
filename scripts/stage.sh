@@ -14,6 +14,7 @@ default_border none
 default_floating_border none
 for_window [app_id="^(?!foot$).*"] floating enable
 for_window [app_id="^(?!foot$).*"] move position center
+for_window [title="Untitled.band - Tracks.*"] resize set 1500 880, move position center
 exec foot -a foot -f "monospace:size=15" sh -c 'fastfetch; exec sh'
 C
   ( unset DISPLAY WAYLAND_DISPLAY; XDG_RUNTIME_DIR=$R/xdg WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 \

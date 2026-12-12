@@ -32,8 +32,9 @@ preview is upside down; Keynote cannot create a document.
 ## Third-party material
 
 - No Apple or Tumult files are in this repository. The apps are used from the user's own Mac.
-- For the live demo only, GarageBand plays a recreation of a hook of a 5GANG song (Global Records artist material, used with the
-  group's consent, for this event only, Art. 9.1). It is **not** part of this repository.
+- The finale of the demo is an approximate recreation of a hook of a 5GANG song, played in GarageBand (the tempo, key and chords come
+  from analysing the official audio; the audio itself is not in this repository). It is used with the group's consent, for this
+  event (Art. 9.1), and will be removed on the organizer's or the group's request. `media/finale-song-recreation-stage.mp4`, `scripts/sos.py`.
 - No other third-party music, voices, images or trademarks.
 
 ## AI tools used

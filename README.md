@@ -42,6 +42,14 @@ A virtual camera (colour bars) feeds the preview; Sepia, Black and White, Plasti
 Keynote reaches the theme chooser; creating a document does not work yet.
 ![keynote](docs/screenshots/keynote/kn-03-theme-chooser.png)
 
+### 7. Finale: a song, recorded live in GarageBand on Linux
+![finale](docs/screenshots/garageband/stage-recording-terminal-fastfetch.png)
+`media/finale-song-recreation-stage.mp4` (88 s, with sound; the slow start is sped up): GarageBand windowed over a terminal running
+`fastfetch`, so it is plain to see that this is Linux. The tune is an **approximate recreation of the hook of a 5GANG song**
+(about 152 BPM, F minor; the tempo, key and chords come from analysing the official audio, the melody is only an approximation by
+pitch tracking), played from the keyboard and recorded in GarageBand. It is not an official recording and does not claim to be one;
+it is used with the group's consent, for this event. `scripts/sos.py` writes the key sequence.
+
 ## Honest status
 Works: items 1-5 above. Rough edges: GarageBand crashes at start in about 1 of 11 runs; Hype cannot Save (export works); Photo Booth's
 preview is upside down and a stray tile can stay at a corner; Keynote cannot create a document. Not working: Voice Memos (a Catalyst app,
