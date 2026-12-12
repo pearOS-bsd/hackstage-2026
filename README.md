@@ -10,6 +10,12 @@ Artists pick their tools; the tools should not pick their hardware. Many of the 
 runs them, as they are, on a Linux laptop: the Mach-O binary, the same APIs, the same file formats. Nothing here imitates an app; the
 real app runs.
 
+## The pitch, slide by slide
+
+Scroll sideways: the slides are a row, left to right (Apple keynote style, Inter font).
+
+<table><tr><td><img src="docs/slides/slide-01.jpg" width="640" alt="slide 1"></td><td><img src="docs/slides/slide-02.jpg" width="640" alt="slide 2"></td><td><img src="docs/slides/slide-03.jpg" width="640" alt="slide 3"></td><td><img src="docs/slides/slide-04.jpg" width="640" alt="slide 4"></td><td><img src="docs/slides/slide-05.jpg" width="640" alt="slide 5"></td><td><img src="docs/slides/slide-06.jpg" width="640" alt="slide 6"></td><td><img src="docs/slides/slide-07.jpg" width="640" alt="slide 7"></td><td><img src="docs/slides/slide-08.jpg" width="640" alt="slide 8"></td><td><img src="docs/slides/slide-09.jpg" width="640" alt="slide 9"></td><td><img src="docs/slides/slide-10.jpg" width="640" alt="slide 10"></td><td><img src="docs/slides/slide-11.jpg" width="640" alt="slide 11"></td></tr></table>
+
 ## What runs, in the order we built it
 
 ### 1. A launcher: drop a `.app`, it starts
