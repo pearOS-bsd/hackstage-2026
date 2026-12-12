@@ -41,8 +41,8 @@ case "$1" in
 4) echo "QuickTime Player: plays a video with sound"
    backdrop; REEF=${REEF_QT:-$HOME/.local/share/reef-apps/prefix/bin/reef}; [ -x "$REEF" ] || REEF=reef
    env REEF_IGNORE_UNRECOGNIZED=1 "REEF_PRESS=3:Don’t Reopen" "REEF_KEYS=15: /200" "$REEF" --stub-missing "$QT" "$H/demo-media/demo.mp4" ;;
-5) echo "Photo Booth: virtual camera with colour bars, Effects, Black and White, takes a photo"
-   backdrop; sh "$SRC/tools/photobooth-demo.sh" "$PB" "$HOME/.local/share/reef-pb/prefix/bin/reef" ;;
+5) echo "Photo Booth: the camera shows a photo, Effects grid, Comic Book, takes a photo (PB_EFFECT=bw|sepia|pencil|plastic for another)"
+   backdrop; sh "$H/tools/photobooth-demo.sh" "$PB" "$HOME/.local/share/reef-pb/prefix/bin/reef" ;;
 6) echo "Launcher: drag a .app onto the window"
    backdrop; python3 "$SRC/tools/launcher/reef-launcher.py" ;;
 7) backdrop ;;
@@ -63,7 +63,7 @@ while :; do
   2  Hype 4: ready animation in the browser (instant)
   3  GarageBand: piano, record, playback (2.5 min)
   4  QuickTime Player: video with sound
-  5  Photo Booth: camera and effects
+  5  Photo Booth: camera (photo), Effects, Comic Book, takes a photo
   6  Launcher: drag a .app
   7  Terminal backdrop only (fastfetch)
   8  GarageBand: a 5GANG hook recreated (3 min)

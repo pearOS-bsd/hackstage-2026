@@ -35,8 +35,12 @@ recorded region and the playhead. Sound was measured on the speakers' sink (the 
 `scripts/gb-demo.sh` runs the whole thing; `scripts/manea.py` and `scripts/trap.py` are two original pieces we wrote for it.
 
 ### 5. Photo Booth: live camera and effects
-A virtual camera (colour bars) feeds the preview; Sepia, Black and White, Plastic Camera and Color Pencil apply live; Take Photo saves.
-![photo booth](docs/screenshots/photobooth/pb-07-black-and-white-live.png)
+A virtual camera shows a photo (`assets/camera-autumn-lake.jpg`, Pixabay, see `assets/NOTICE.md`); the preview is upright and
+mirrored as on a Mac. Effects that render: Sepia, Black and White, Plastic Camera, Comic Book, Color Pencil, Dent, Twirl, Squeeze,
+Mirror, Light Tunnel, Fish Eye, Stretch. `sh demo.sh 5` opens the Effects grid, applies Comic Book and takes a photo
+(`PB_EFFECT=bw|sepia|pencil|plastic sh demo.sh 5` for another effect).
+![photo booth](docs/screenshots/photobooth/pb-kwin-03-comic-book-live.png)
+![effects](docs/screenshots/photobooth/pb-effects-overview.png)
 
 ### 6. Keynote, Pages, Numbers: they start
 Keynote reaches the theme chooser; creating a document does not work yet.
@@ -52,7 +56,7 @@ it is used with the group's consent, for this event. `scripts/sos.py` writes the
 
 ## Honest status
 Works: items 1-5 above. Rough edges: GarageBand crashes at start in about 1 of 11 runs; Hype cannot Save (export works); Photo Booth's
-preview is upside down and a stray tile can stay at a corner; Keynote cannot create a document. Not working: Voice Memos (a Catalyst app,
+Glow, Thermal Camera and X-Ray do not render yet, only one effect per run can be chosen, and a grid tile can stay over the title bar; Keynote cannot create a document. Not working: Voice Memos (a Catalyst app,
 needs UIKit), Freeform, iMovie.
 
 ## What existed before the event, and what was made at it
