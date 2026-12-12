@@ -12,9 +12,9 @@ real app runs.
 
 ## The pitch, slide by slide
 
-Scroll sideways: the slides are a row, left to right (Apple keynote style, Inter font).
+**[Open the slides as a scrolling gallery](https://pearos-bsd.github.io/hackstage-2026/)** (scroll sideways or use the arrow keys). The same 11 slides, Apple keynote style, Inter font:
 
-<table><tr><td><img src="docs/slides/slide-01.jpg" width="640" alt="slide 1"></td><td><img src="docs/slides/slide-02.jpg" width="640" alt="slide 2"></td><td><img src="docs/slides/slide-03.jpg" width="640" alt="slide 3"></td><td><img src="docs/slides/slide-04.jpg" width="640" alt="slide 4"></td><td><img src="docs/slides/slide-05.jpg" width="640" alt="slide 5"></td><td><img src="docs/slides/slide-06.jpg" width="640" alt="slide 6"></td><td><img src="docs/slides/slide-07.jpg" width="640" alt="slide 7"></td><td><img src="docs/slides/slide-08.jpg" width="640" alt="slide 8"></td><td><img src="docs/slides/slide-09.jpg" width="640" alt="slide 9"></td><td><img src="docs/slides/slide-10.jpg" width="640" alt="slide 10"></td><td><img src="docs/slides/slide-11.jpg" width="640" alt="slide 11"></td></tr></table>
+<table><tr><td><img src="docs/slides/slide-01.jpg" alt="slide 1"></td><td><img src="docs/slides/slide-02.jpg" alt="slide 2"></td></tr><tr><td><img src="docs/slides/slide-03.jpg" alt="slide 3"></td><td><img src="docs/slides/slide-04.jpg" alt="slide 4"></td></tr><tr><td><img src="docs/slides/slide-05.jpg" alt="slide 5"></td><td><img src="docs/slides/slide-06.jpg" alt="slide 6"></td></tr><tr><td><img src="docs/slides/slide-07.jpg" alt="slide 7"></td><td><img src="docs/slides/slide-08.jpg" alt="slide 8"></td></tr><tr><td><img src="docs/slides/slide-09.jpg" alt="slide 9"></td><td><img src="docs/slides/slide-10.jpg" alt="slide 10"></td></tr><tr><td><img src="docs/slides/slide-11.jpg" alt="slide 11"></td></tr></table>
 
 ## What runs, in the order we built it
 

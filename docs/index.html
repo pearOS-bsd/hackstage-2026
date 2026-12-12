@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HACKSTAGE 2026: Mac creative apps on Linux</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#000;color:#f5f5f7;font-family:'Inter',system-ui,sans-serif;overflow:hidden}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;font-size:14px;color:#86868b;z-index:2;background:linear-gradient(#000,transparent)}
+header a{color:#2997ff;text-decoration:none}
+.rail{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+.slide{flex:0 0 100vw;height:100%;display:flex;align-items:center;justify-content:center;scroll-snap-align:center}
+.slide img{max-width:94vw;max-height:88vh;border-radius:18px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.count{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-size:13px;color:#6e6e73}
+</style></head><body>
+<header><span>HACKSTAGE 2026 · Mac creative apps on Linux</span><span>scroll sideways or use ← → · <a href="https://github.com/pearOS-bsd/hackstage-2026">repo</a></span></header>
+<div class="rail" id="rail">
+<div class="slide"><img src="slides/slide-01.jpg" alt="slide 1"></div>
+<div class="slide"><img src="slides/slide-02.jpg" alt="slide 2"></div>
+<div class="slide"><img src="slides/slide-03.jpg" alt="slide 3"></div>
+<div class="slide"><img src="slides/slide-04.jpg" alt="slide 4"></div>
+<div class="slide"><img src="slides/slide-05.jpg" alt="slide 5"></div>
+<div class="slide"><img src="slides/slide-06.jpg" alt="slide 6"></div>
+<div class="slide"><img src="slides/slide-07.jpg" alt="slide 7"></div>
+<div class="slide"><img src="slides/slide-08.jpg" alt="slide 8"></div>
+<div class="slide"><img src="slides/slide-09.jpg" alt="slide 9"></div>
+<div class="slide"><img src="slides/slide-10.jpg" alt="slide 10"></div>
+<div class="slide"><img src="slides/slide-11.jpg" alt="slide 11"></div>
+</div>
+<div class="count" id="count">1 / 11</div>
+<script>
+const rail=document.getElementById('rail'),count=document.getElementById('count'),n=11;
+const cur=()=>Math.round(rail.scrollLeft/rail.clientWidth);
+rail.addEventListener('scroll',()=>{count.textContent=(cur()+1)+' / '+n});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')rail.scrollTo({left:Math.min(n-1,cur()+1)*rail.clientWidth});
+  if(e.key==='ArrowLeft'||e.key==='PageUp')rail.scrollTo({left:Math.max(0,cur()-1)*rail.clientWidth});
+});
+</script></body></html>
