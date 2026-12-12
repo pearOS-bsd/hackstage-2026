@@ -64,7 +64,8 @@ case "$1" in
    GB_KEYS="$(python3 "$H/scripts/sos.py" 2>/dev/null)" GB_TIMEOUT=175 sh "$H/scripts/gb-demo.sh" --display ;;
 g) echo "GarageBand quick: each step as soon as the app is ready, the 5GANG hook from about 20 s, recorded and played back (about 90 s)"
    backdrop; clean_gb; sh "$H/scripts/gb-quick.sh" --display ;;
-a) clip "$H/media/finale-song-recreation-stage.mp4" "GarageBand on Linux" ;;
+a) clip "$H/media/gb-short.mp4" "GarageBand on Linux" ;;
+l) clip "$H/media/finale-song-recreation-stage.mp4" "GarageBand on Linux (long)" ;;
 b) clip "$H/media/hype-animation.mp4" "Hype 4 on Linux" ;;
 c) clip "$H/media/photobooth-demo.mp4" "Photo Booth on Linux" ;;
 s) show ;;

@@ -38,16 +38,14 @@ recorded region and the playhead. Sound was measured on the speakers' sink (the 
 ![garageband sounding](docs/screenshots/garageband/09-musical-typing-sounding.png)
 ![garageband recording](docs/screenshots/garageband/10-recording-musical-typing.png)
 ![garageband timeline](docs/screenshots/garageband/13-arrange-playback.png)
-`scripts/gb-demo.sh` runs the whole thing; `scripts/manea.py` and `scripts/trap.py` are two original pieces we wrote for it.
+`scripts/gb-demo.sh` runs the whole thing (about 150 s); `sh demo.sh g` (`scripts/gb-quick.sh`) does it event driven: the first note comes about 20 s after launch and the run is 90-100 s; `scripts/manea.py` and `scripts/trap.py` are two original pieces we wrote for it.
 
 ### 5. Photo Booth: live camera and effects
-A virtual camera shows a photo (`assets/camera-autumn-lake.jpg`, Pixabay, see `assets/NOTICE.md`); the preview is upright and
-mirrored as on a Mac. Effects that render: Sepia, Black and White, Plastic Camera, Comic Book, Color Pencil, Dent, Twirl, Squeeze,
-Mirror, Light Tunnel, Fish Eye, Stretch. `sh demo.sh 5` opens the Effects grid, applies Comic Book and takes a photo
-(`PB_EFFECT=bw|sepia|pencil|plastic sh demo.sh 5` for another effect).
+A virtual camera shows a photo (`assets/camera-autumn-lake.jpg`, Pixabay, see `assets/NOTICE.md`); the preview is upright and mirrored as on a Mac. **15 effects work live**, shown here on that photo (left to right, top to bottom: Normal, Sepia, Black and White, Comic Book, Color Pencil, Plastic Camera, Glow, Thermal Camera, X-Ray, Twirl, Squeeze, Mirror, Light Tunnel, Fish Eye, Stretch). The grid reopens after an effect is chosen, so effects can be switched live.
+![the 15 working effects](docs/screenshots/photobooth/effects-working-sheet.jpg)
+Weak: Bulge, Dent. No visible effect without a face in the picture: Space Alien, Nose Twirl, Chipmunk, Lovestruck, Dizzy, Blockhead, Bug Out, Frog.
+`sh demo.sh 5` opens the Effects grid, applies Comic Book and takes a photo (`PB_EFFECT=bw|sepia|pencil|plastic sh demo.sh 5` for another one).
 ![photo booth on stage](docs/screenshots/stage/photobooth-comic-book-on-stage.png)
-![photo booth](docs/screenshots/photobooth/pb-kwin-03-comic-book-live.png)
-![effects](docs/screenshots/photobooth/pb-effects-overview.png)
 
 ### 6. Audio MIDI Setup and Stickies: more small Mac apps
 Audio MIDI Setup shows this laptop's real sound devices (ALSA "HDA Intel PCH", 48000 Hz, 2 channels, 32-bit float), the tie between
@@ -68,7 +66,7 @@ pitch tracking), played from the keyboard and recorded in GarageBand. It is not 
 it is used with the group's consent, for this event. `scripts/sos.py` writes the key sequence.
 
 ## Honest status
-Works: items 1-5 above. Rough edges: GarageBand crashes at start in about 1 of 11 runs; Hype cannot Save (export works); Photo Booth's
+Works: items 1-5 above. Rough edges: GarageBand crashes at start in about 1 of 11 runs when the laptop is quiet and in about half of them under heavy load (a race in the binary libdispatch/libobjc pool handling; `gb-quick.sh` restarts it by itself); Hype cannot Save (export works); Photo Booth's
 Glow, Thermal Camera and X-Ray do not render yet, only one effect per run can be chosen, and a grid tile can stay over the title bar; Keynote cannot create a document. Not working: Voice Memos (a Catalyst app,
 needs UIKit), Freeform, iMovie.
 
@@ -81,7 +79,7 @@ The wrapper code lives in `github.com/pearOS-bsd/reef-src` (git tag `hackathon-b
 after it is event work). Access for the jury on request.
 
 ## Run the demos
-`sh demo.sh` shows a menu: **instant** recorded clips (`a` GarageBand, `b` Hype, `c` Photo Booth, `s` all in a row; they start in about a second, with sound, in `media/`) and the **live** demos (Hype, GarageBand, QuickTime, Photo Booth, launcher, terminal backdrop). It needs `reef` and the wrappers
+`sh demo.sh` shows a menu: **instant** recorded clips (`a` GarageBand 44 s, `l` the long one, `b` Hype, `c` Photo Booth, `s` all in a row; they start in about a second, with sound, in `media/`) and the **live** demos (Hype, GarageBand, QuickTime, Photo Booth, launcher, terminal backdrop). It needs `reef` and the wrappers
 installed and the Mac apps on the machine. **No Apple or Tumult files are in this repository**: the apps come from the user's own Mac.
 
 ## Licence
