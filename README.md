@@ -39,14 +39,21 @@ A virtual camera shows a photo (`assets/camera-autumn-lake.jpg`, Pixabay, see `a
 mirrored as on a Mac. Effects that render: Sepia, Black and White, Plastic Camera, Comic Book, Color Pencil, Dent, Twirl, Squeeze,
 Mirror, Light Tunnel, Fish Eye, Stretch. `sh demo.sh 5` opens the Effects grid, applies Comic Book and takes a photo
 (`PB_EFFECT=bw|sepia|pencil|plastic sh demo.sh 5` for another effect).
+![photo booth on stage](docs/screenshots/stage/photobooth-comic-book-on-stage.png)
 ![photo booth](docs/screenshots/photobooth/pb-kwin-03-comic-book-live.png)
 ![effects](docs/screenshots/photobooth/pb-effects-overview.png)
 
-### 6. Keynote, Pages, Numbers: they start
+### 6. Audio MIDI Setup and Stickies: more small Mac apps
+Audio MIDI Setup shows this laptop's real sound devices (ALSA "HDA Intel PCH", 48000 Hz, 2 channels, 32-bit float), the tie between
+our CoreAudio/CoreMIDI work and GarageBand. Stickies shows its note window. (Digital Color Meter and ColorSync Utility open a window
+but are empty; Preview, Font Book and Grapher crash.)
+![audio midi setup](docs/screenshots/stage/audio-midi-setup-on-stage.png)
+
+### 7. Keynote, Pages, Numbers: they start
 Keynote reaches the theme chooser; creating a document does not work yet.
 ![keynote](docs/screenshots/keynote/kn-03-theme-chooser.png)
 
-### 7. Finale: a song, recorded live in GarageBand on Linux
+### 8. Finale: a song, recorded live in GarageBand on Linux
 ![finale](docs/screenshots/garageband/stage-recording-terminal-fastfetch.png)
 `media/finale-song-recreation-stage.mp4` (88 s, with sound; the slow start is sped up): GarageBand windowed over a terminal running
 `fastfetch`, so it is plain to see that this is Linux. The tune is an **approximate recreation of the hook of a 5GANG song**
@@ -68,7 +75,7 @@ The wrapper code lives in `github.com/pearOS-bsd/reef-src` (git tag `hackathon-b
 after it is event work). Access for the jury on request.
 
 ## Run the demos
-`sh demo.sh` shows a menu (Hype, GarageBand, QuickTime, Photo Booth, launcher, terminal backdrop). It needs `reef` and the wrappers
+`sh demo.sh` shows a menu: **instant** recorded clips (`a` GarageBand, `b` Hype, `c` Photo Booth, `s` all in a row; they start in about a second, with sound, in `media/`) and the **live** demos (Hype, GarageBand, QuickTime, Photo Booth, launcher, terminal backdrop). It needs `reef` and the wrappers
 installed and the Mac apps on the machine. **No Apple or Tumult files are in this repository**: the apps come from the user's own Mac.
 
 ## Licence

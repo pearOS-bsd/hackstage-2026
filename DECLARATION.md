@@ -23,6 +23,7 @@ GarageBand support existed partly before (it did not run end to end); the other 
 | Tumult Hype 4: socket bind, CFNetwork request URLs, legacy WebView DOM, popup windows (KWin placement), the demo script `tools/hype-demo.py` | document, shapes, timeline, HTML5 export; 20 s demo animation |
 | QuickTime Player: file arguments, AVFoundation fixes | plays mp4 and mov with sound |
 | Photo Booth: finish-launching order, Core Image, QuartzCore, AudioToolbox, Vision, ImageKit and more, a virtual camera | live preview, four effects, photos saved |
+| Audio MIDI Setup, Stickies, and window-only starts of Digital Color Meter and ColorSync Utility: typed operator new/delete, AudioVideoBridging, AVRouting | Audio MIDI Setup shows the real sound devices |
 | Keynote / Pages / Numbers Creator Studio: StoreKit, Accounts, Dispatch, Combine, ImagePlayground, CoreText, AppIntents | start; Keynote reaches the theme chooser |
 | Demo scripts and two original compositions (`scripts/manea.py`, `scripts/trap.py`) | the demo menu `demo.sh` |
 
