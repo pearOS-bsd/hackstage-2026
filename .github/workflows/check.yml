@@ -1,0 +1,20 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: shell and Python syntax
+        run: |
+          for f in demo.sh scripts/*.sh tools/*.sh; do [ -f "$f" ] && sh -n "$f"; done
+          for f in scripts/*.py tools/*.py tools/launcher/*.py; do [ -f "$f" ] && python3 -m py_compile "$f"; done
+      - name: the compositions produce a key sequence
+        run: |
+          for s in manea trap sos; do python3 scripts/$s.py > /tmp/$s.keys 2>/dev/null; test -s /tmp/$s.keys; done
+      - name: every image and clip the README links to exists
+        run: |
+          grep -o '(docs/[^)]*)\|(media/[^)]*)\|(assets/[^)]*)' README.md | tr -d '()' | while read f; do test -f "$f" || { echo "missing $f"; exit 1; }; done
+      - name: no Apple or Tumult files
+        run: |
+          ! git ls-files | grep -E '\.app/|\.icns$|Assets\.car$|\.dylib$'
