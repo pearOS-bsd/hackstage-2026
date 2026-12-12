@@ -34,12 +34,13 @@ case "$1" in
 1) echo "Hype 4: builds an animation by itself, about 3.5 minutes, then the page opens in Firefox"
    backdrop; cd "$SRC" && python3 tools/hype-demo.py --out "$H/hype-demo" --open --keep ;;
 2) echo "Hype 4: the ready animation in the browser (instant fallback)"
-   firefox --no-remote --new-instance -P default "file://$H/hype-demo/hype-demo.html" >/dev/null 2>&1 || xdg-open "$H/hype-demo/hype-demo.html" ;;
+   URL=$(python3 -c 'import sys,urllib.parse as u;print("file://"+u.quote(sys.argv[1]))' "$H/hype-demo/hype-demo.html")
+   firefox --new-window "$URL" >/dev/null 2>&1 & ;;
 3) echo "GarageBand: new project, piano, records C D E F G A B, plays it back (about 2.5 minutes, sound on the speakers)"
    backdrop; sh "$H/scripts/gb-demo.sh" --display ;;
 4) echo "QuickTime Player: plays a video with sound"
    backdrop; REEF=${REEF_QT:-$HOME/.local/share/reef-apps/prefix/bin/reef}; [ -x "$REEF" ] || REEF=reef
-   REEF_IGNORE_UNRECOGNIZED=1 "REEF_PRESS=3:Don’t Reopen" "REEF_KEYS=15: /200" "$REEF" --stub-missing "$QT" "$H/demo-media/demo.mp4" ;;
+   env REEF_IGNORE_UNRECOGNIZED=1 "REEF_PRESS=3:Don’t Reopen" "REEF_KEYS=15: /200" "$REEF" --stub-missing "$QT" "$H/demo-media/demo.mp4" ;;
 5) echo "Photo Booth: virtual camera with colour bars, Effects, Black and White, takes a photo"
    backdrop; sh "$SRC/tools/photobooth-demo.sh" "$PB" "$HOME/.local/share/reef-pb/prefix/bin/reef" ;;
 6) echo "Launcher: drag a .app onto the window"
