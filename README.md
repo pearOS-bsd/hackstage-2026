@@ -1,0 +1,63 @@
+# Mac creative apps on Linux (HACKSTAGE 2026)
+
+**Challenge:** Tools for Artists & Talents (custom). **Team:** Alexandru Balan, Pear Software and Services (founder of pearOS).
+
+> **Pe scurt (RO):** în 24 de ore am făcut să ruleze pe Linux aplicații Mac reale pentru artiști: GarageBand (pian, înregistrare, redare),
+> Hype 4 (animații HTML5), QuickTime Player și Photo Booth, fără Mac. Aplicațiile sunt cele originale, nemodificate; noi am scris
+> stratul care le face să ruleze. Mai jos: ce merge, ce nu, ce era făcut dinainte și ce s-a făcut aici.
+
+Artists pick their tools; the tools should not pick their hardware. Many of the best creative apps exist only on the Mac. This project
+runs them, as they are, on a Linux laptop: the Mach-O binary, the same APIs, the same file formats. Nothing here imitates an app; the
+real app runs.
+
+## What runs, in the order we built it
+
+### 1. A launcher: drop a `.app`, it starts
+![launcher](docs/screenshots/launcher/01-launcher-idle-opening-stopped.png)
+`tools/launcher/reef-launcher.py`: a GTK window. Drop a Mac app on it and it runs through `reef`, with its icon, a start indicator,
+a Stop button and the recent apps.
+
+### 2. QuickTime Player: video with picture and sound
+![quicktime](docs/screenshots/quicktime/qt-03-mp4-playing.png)
+
+### 3. Tumult Hype 4: a real animation tool
+Start, document window, shapes, a recorded timeline animation, export as HTML5, preview in the browser.
+`tools/hype-demo.py` builds a 20 s animation by driving the real app, then opens the result. The recording is in `media/`.
+![hype timeline](docs/screenshots/hype/14-animation-recorded.png)
+![hype result](docs/screenshots/hype/17-exported-animation-firefox.png)
+
+### 4. GarageBand 10.4.15: instruments, recording, playback
+New project, a Classic Electric Piano track, play it from the keyboard (Musical Typing), record, play back; the timeline draws the
+recorded region and the playhead. Sound was measured on the speakers' sink (the tones come out at the pitches played).
+![garageband sounding](docs/screenshots/garageband/09-musical-typing-sounding.png)
+![garageband recording](docs/screenshots/garageband/10-recording-musical-typing.png)
+![garageband timeline](docs/screenshots/garageband/13-arrange-playback.png)
+`scripts/gb-demo.sh` runs the whole thing; `scripts/manea.py` and `scripts/trap.py` are two original pieces we wrote for it.
+
+### 5. Photo Booth: live camera and effects
+A virtual camera (colour bars) feeds the preview; Sepia, Black and White, Plastic Camera and Color Pencil apply live; Take Photo saves.
+![photo booth](docs/screenshots/photobooth/pb-07-black-and-white-live.png)
+
+### 6. Keynote, Pages, Numbers: they start
+Keynote reaches the theme chooser; creating a document does not work yet.
+![keynote](docs/screenshots/keynote/kn-03-theme-chooser.png)
+
+## Honest status
+Works: items 1-5 above. Rough edges: GarageBand crashes at start in about 1 of 11 runs; Hype cannot Save (export works); Photo Booth's
+preview is upside down and a stray tile can stay at a corner; Keynote cannot create a document. Not working: Voice Memos (a Catalyst app,
+needs UIKit), Freeform, iMovie.
+
+## What existed before the event, and what was made at it
+See [DECLARATION.md](DECLARATION.md). In short: the runtime (**reef**, our reimplementation of the Mac app loader and libraries, built on
+the open-source cutefish-reef package) and the pearOS project existed before, as open source. Made during the 24 hours: the wrappers that
+GarageBand, Hype 4, QuickTime Player and Photo Booth needed (loader fix for chained fixups, CoreMIDI, CoreAudio timing, AppKit drawing and
+window placement, CFNetwork, WebKit DOM, Core Image, ...), the launcher, the demo scripts and the compositions.
+The wrapper code lives in `github.com/pearOS-bsd/reef-src` (git tag `hackathon-baseline` marks the state at the start; everything
+after it is event work). Access for the jury on request.
+
+## Run the demos
+`sh demo.sh` shows a menu (Hype, GarageBand, QuickTime, Photo Booth, launcher, terminal backdrop). It needs `reef` and the wrappers
+installed and the Mac apps on the machine. **No Apple or Tumult files are in this repository**: the apps come from the user's own Mac.
+
+## Licence
+Our code: BSD-2-Clause (`LICENSE`). Third-party code keeps its licences (see `DECLARATION.md`).

@@ -1,0 +1,72 @@
+#!/bin/sh
+# One-key demo menu for HACKSTAGE. Run:  sh demo.sh      (or  sh demo.sh 3  to start item 3 at once)
+# Everything runs on THIS desktop; each item opens the Mac app in a window over a terminal that shows fastfetch.
+H=$(cd "$(dirname "$0")" && pwd)
+APPS=$HOME/Applications
+GB=$APPS/GarageBand.app/Contents/MacOS/GarageBand
+QT=$APPS/"QuickTime Player.app"/Contents/MacOS/"QuickTime Player"
+PB="$HOME/Desktop/cutefish-reef/apps-apple/Photo Booth.app"
+SRC=$H/reef-src
+
+# PipeWire remembers the sink per application name; the headless tests left GarageBand on the null sink "reefnull".
+# An explicit PULSE_SINK beats that memory: send every demo to the real speakers.
+SPEAKERS=$(pactl get-default-sink 2>/dev/null)
+[ -n "$SPEAKERS" ] && [ "$SPEAKERS" != reefnull ] && export PULSE_SINK=$SPEAKERS
+backdrop() {   # terminal with fastfetch behind the app (stays open)
+  pgrep -f 'konsole.*STAGE-BACKDROP' >/dev/null && return
+  konsole --fullscreen -p 'tabtitle=STAGE-BACKDROP' -e sh -c 'clear; fastfetch; exec bash' >/dev/null 2>&1 &
+  sleep 2
+}
+clean_gb() {
+  rm -rf "$HOME"/Music/GarageBand/Untitled*.band "$HOME/Library/Saved Application State/com.apple.garageband10.savedState"
+  python3 "$H/scripts/clean-gb-prefs.py" >/dev/null 2>&1 || true
+}
+stop_all() {
+  pkill -f 'Contents/MacOS/(GarageBand|Hype4|QuickTime Player|Photo Booth)' 2>/dev/null
+  pkill -f 'tools/hype-demo.py' 2>/dev/null
+  pkill -f 'ffmpeg.*video10' 2>/dev/null
+  pkill -f 'konsole.*STAGE-BACKDROP' 2>/dev/null
+  echo "stopped"
+}
+
+run() {
+case "$1" in
+1) echo "Hype 4: builds an animation by itself, about 3.5 minutes, then the page opens in Firefox"
+   backdrop; cd "$SRC" && python3 tools/hype-demo.py --out "$H/hype-demo" --open --keep ;;
+2) echo "Hype 4: the ready animation in the browser (instant fallback)"
+   firefox --no-remote --new-instance -P default "file://$H/hype-demo/hype-demo.html" >/dev/null 2>&1 || xdg-open "$H/hype-demo/hype-demo.html" ;;
+3) echo "GarageBand: new project, piano, records C D E F G A B, plays it back (about 2.5 minutes, sound on the speakers)"
+   backdrop; sh "$H/scripts/gb-demo.sh" --display ;;
+4) echo "QuickTime Player: plays a video with sound"
+   backdrop; REEF=${REEF_QT:-$HOME/.local/share/reef-apps/prefix/bin/reef}; [ -x "$REEF" ] || REEF=reef
+   REEF_IGNORE_UNRECOGNIZED=1 "REEF_PRESS=3:Don’t Reopen" "REEF_KEYS=15: /200" "$REEF" --stub-missing "$QT" "$H/demo-media/demo.mp4" ;;
+5) echo "Photo Booth: virtual camera with colour bars, Effects, Black and White, takes a photo"
+   backdrop; sh "$SRC/tools/photobooth-demo.sh" "$PB" "$HOME/.local/share/reef-pb/prefix/bin/reef" ;;
+6) echo "Launcher: drag a .app onto the window"
+   backdrop; python3 "$SRC/tools/launcher/reef-launcher.py" ;;
+7) backdrop ;;
+0) stop_all ;;
+*) return 1 ;;
+esac
+}
+
+if [ -n "$1" ]; then run "$1"; exit; fi
+while :; do
+  cat <<M
+
+  HACKSTAGE demo
+  1  Hype 4: builds an animation live (3.5 min)
+  2  Hype 4: ready animation in the browser (instant)
+  3  GarageBand: piano, record, playback (2.5 min)
+  4  QuickTime Player: video with sound
+  5  Photo Booth: camera and effects
+  6  Launcher: drag a .app
+  7  Terminal backdrop only (fastfetch)
+  0  Stop everything
+  q  Quit
+M
+  printf "  > "; read -r c
+  [ "$c" = q ] && exit 0
+  [ "$c" = 3 ] && clean_gb
+  run "$c" || echo "pick a number"
+done
