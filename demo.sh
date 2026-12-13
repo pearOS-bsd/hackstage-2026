@@ -7,11 +7,15 @@ GB=$APPS/GarageBand.app/Contents/MacOS/GarageBand
 QT=$APPS/"QuickTime Player.app"/Contents/MacOS/"QuickTime Player"
 PB="$HOME/Desktop/cutefish-reef/apps-apple/Photo Booth.app"
 SRC=$H/reef-src
+# the fixed builds (Photo Booth effects, GarageBand audio start) are used when they are installed
+[ -x "$HOME/.local/share/reef-pb2/prefix/bin/reef" ] && PB_REEF=$HOME/.local/share/reef-pb2/prefix/bin/reef || PB_REEF=$HOME/.local/share/reef-pb/prefix/bin/reef
+[ -x "$HOME/.local/share/reef-gbr/prefix/bin/reef" ] && export GBQ_PREFIX=${GBQ_PREFIX:-$HOME/.local/share/reef-gbr/prefix}
 
 # PipeWire remembers the sink per application name; the headless tests left GarageBand on the null sink "reefnull".
 # An explicit PULSE_SINK beats that memory: send every demo to the real speakers.
 SPEAKERS=$(pactl get-default-sink 2>/dev/null)
 [ -n "$SPEAKERS" ] && [ "$SPEAKERS" != reefnull ] && export PULSE_SINK=$SPEAKERS
+[ -n "$DEMO_SINK" ] && export PULSE_SINK=$DEMO_SINK     # e.g. DEMO_SINK=reefnull for a silent test
 backdrop() {   # terminal with fastfetch behind the app (stays open)
   pgrep -f 'konsole.*STAGE-BACKDROP' >/dev/null && return
   konsole --fullscreen -p 'tabtitle=STAGE-BACKDROP' -e sh -c 'clear; fastfetch; exec bash' >/dev/null 2>&1 &
@@ -54,8 +58,8 @@ case "$1" in
    rm -rf "$HOME"/Library/"Saved Application State"/com.apple.QuickTimePlayerX.savedState
    backdrop; REEF=${REEF_QT:-$HOME/.local/share/reef-apps/prefix/bin/reef}; [ -x "$REEF" ] || REEF=reef
    env REEF_IGNORE_UNRECOGNIZED=1 "REEF_PRESS=3:Don’t Reopen" "REEF_KEYS=15: /200" "$REEF" --stub-missing "$QT" "${QT_CLIP:-$H/demo-media/sos-recreation-stage.mp4}" ;;
-5) echo "Photo Booth: the camera shows a photo, Effects grid, Comic Book, takes a photo (PB_EFFECT=bw|sepia|pencil|plastic for another)"
-   backdrop; sh "$SRC/tools/photobooth-demo.sh" "$PB" "$HOME/.local/share/reef-pb/prefix/bin/reef" ;;
+5) echo "Photo Booth: the camera shows a photo; Comic Book, Thermal Camera, X-Ray one after the other, then a photo (PB_EFFECTS=\"comic thermal xray\", other names: bw sepia pencil plastic)"
+   backdrop; PB_PREFIX=$(dirname "$(dirname "$PB_REEF")") PB_EFFECTS=${PB_EFFECTS:-"comic thermal xray"} sh "$SRC/tools/photobooth-demo.sh" "$PB" ;;
 6) echo "Launcher: drag a .app onto the window"
    backdrop; python3 "$SRC/tools/launcher/reef-launcher.py" ;;
 7) backdrop ;;
