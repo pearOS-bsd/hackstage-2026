@@ -47,6 +47,7 @@ A virtual camera shows a photo (`assets/camera-autumn-lake.jpg`, Pixabay, see `a
 ![the 15 working effects](docs/screenshots/photobooth/effects-working-sheet.jpg)
 Weak: Bulge, Dent. No visible effect without a face in the picture: Space Alien, Nose Twirl, Chipmunk, Lovestruck, Dizzy, Blockhead, Bug Out, Frog.
 `sh demo.sh 5` opens the Effects grid, applies Comic Book and takes a photo (`PB_EFFECT=bw|sepia|pencil|plastic sh demo.sh 5` for another one).
+Clip [`media/photobooth-fx.mp4`](media/photobooth-fx.mp4) (50 s, stage): Comic Book, Thermal Camera and X-Ray switched live from the Effects grid, then a photo; switching is now reliable (0 black previews in 90 headless effect choices, was 6 in 85).
 ![photo booth on stage](docs/screenshots/stage/photobooth-comic-book-on-stage.png)
 
 ### 6. Audio MIDI Setup and Stickies: more small Mac apps
