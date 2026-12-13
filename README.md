@@ -10,9 +10,13 @@ Artists pick their tools; the tools should not pick their hardware. Many of the 
 runs them, as they are, on a Linux laptop: the Mach-O binary, the same APIs, the same file formats. Nothing here imitates an app; the
 real app runs.
 
+## The video
+
+[`media/hackstage-2026-video.mp4`](media/hackstage-2026-video.mp4): 2 min 46 s, Romanian, original music. The team, GarageBand, Hype, Photo Booth, why Linux, the numbers.
+
 ## The pitch, slide by slide
 
-PDF of the presentation: [hackstage-2026-presentation.pdf](hackstage-2026-presentation.pdf) (20 pages).
+PDF of the presentation: [hackstage-2026-presentation.pdf](hackstage-2026-presentation.pdf) (21 pages).
 
 **[Open the slides as a scrolling gallery](https://pearos-bsd.github.io/hackstage-2026/)** (scroll sideways or use the arrow keys). The same 21 slides (the last block answers the questions the jury asked: why this, why Linux and not Windows, and the open source idea; sources in [WHY.md](docs/WHY.md)), Apple keynote style, Inter font:
 
@@ -46,7 +50,7 @@ recorded region and the playhead. Sound was measured on the speakers' sink (the 
 A virtual camera shows a photo (`assets/camera-autumn-lake.jpg`, Pixabay, see `assets/NOTICE.md`); the preview is upright and mirrored as on a Mac. **15 effects work live**, shown here on that photo (left to right, top to bottom: Normal, Sepia, Black and White, Comic Book, Color Pencil, Plastic Camera, Glow, Thermal Camera, X-Ray, Twirl, Squeeze, Mirror, Light Tunnel, Fish Eye, Stretch). The grid reopens after an effect is chosen, so effects can be switched live.
 ![the 15 working effects](docs/screenshots/photobooth/effects-working-sheet.jpg)
 Weak: Bulge, Dent. No visible effect without a face in the picture: Space Alien, Nose Twirl, Chipmunk, Lovestruck, Dizzy, Blockhead, Bug Out, Frog.
-`sh demo.sh 5` opens the Effects grid, applies Comic Book and takes a photo (`PB_EFFECT=bw|sepia|pencil|plastic sh demo.sh 5` for another one).
+`sh demo.sh 5` opens the Effects grid, applies Comic Book, Thermal Camera and X-Ray one after another and takes a photo (`PB_EFFECTS="sepia bw" sh demo.sh 5` picks other effects).
 Clip [`media/photobooth-fx.mp4`](media/photobooth-fx.mp4) (50 s, stage): Comic Book, Thermal Camera and X-Ray switched live from the Effects grid, then a photo; switching is now reliable (0 black previews in 90 headless effect choices, was 6 in 85).
 ![photo booth on stage](docs/screenshots/stage/photobooth-comic-book-on-stage.png)
 

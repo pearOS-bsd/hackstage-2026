@@ -39,7 +39,7 @@ Known gaps: GarageBand can still crash right after launch under heavy load (a cr
 
 ## AI tools used
 
-AI coding agents (Claude Code, Anthropic), directed by the founder, were used throughout the 24 hours: reading and disassembling
+AI coding agents (Claude Code, Anthropic), directed by the team, were used throughout the 24 hours: reading and disassembling
 the apps' behaviour, writing and testing the wrappers, the scripts, the launcher, the documentation and the compositions' key
 sequences. The founder set the goals, chose what to build, tested on a real desktop and decided what to ship.
 

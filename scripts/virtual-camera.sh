@@ -1,11 +1,11 @@
 #!/bin/sh
 # Virtual camera for Reef camera apps (Photo Booth): v4l2loopback /dev/video10 fed by ffmpeg.
 # usage: virtual-camera.sh [start|stop]   (needs sudo for modprobe)
-# Source: the still photo in CAMERA_IMAGE (default ../assets/camera-autumn-lake.jpg next to this script when it exists,
-# a Pixabay photo, credited in the README), else SMPTE colour bars. The feeder's pid and source are kept in $STATE; start restarts
+# Source: the still photo in CAMERA_IMAGE (default ~/Downloads/fietzfotos-autumn-10545288_1920.jpg when it exists,
+# never part of a repository), else SMPTE colour bars. The feeder's pid and source are kept in $STATE; start restarts
 # the feeder when the source changed; stop ends only that pid.
 STATE=${XDG_RUNTIME_DIR:-/tmp}/reef-virtual-camera
-DEFAULT_IMAGE=$(dirname "$0")/../assets/camera-autumn-lake.jpg
+DEFAULT_IMAGE=$HOME/Downloads/fietzfotos-autumn-10545288_1920.jpg
 [ -z "${CAMERA_IMAGE+x}" ] && [ -f "$DEFAULT_IMAGE" ] && CAMERA_IMAGE=$DEFAULT_IMAGE
 if [ -n "$CAMERA_IMAGE" ] && [ -f "$CAMERA_IMAGE" ]; then SOURCE=$CAMERA_IMAGE; else SOURCE=smptebars; fi
 running() { [ -f "$STATE.pid" ] && kill -0 "$(cat "$STATE.pid")" 2>/dev/null; }
