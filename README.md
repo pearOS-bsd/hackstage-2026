@@ -69,8 +69,7 @@ pitch tracking), played from the keyboard and recorded in GarageBand. It is not 
 it is used with the group's consent, for this event. `scripts/sos.py` writes the key sequence.
 
 ## Honest status
-Works: items 1-5 above. Rough edges: GarageBand crashes at start in about 1 of 11 runs when the laptop is quiet and in about half of them under heavy load (a race in the binary libdispatch/libobjc pool handling; `gb-quick.sh` restarts it by itself); Hype cannot Save (export works); Photo Booth's
-Glow, Thermal Camera and X-Ray do not render yet, only one effect per run can be chosen, and a grid tile can stay over the title bar; Keynote cannot create a document. Not working: Voice Memos (a Catalyst app,
+Works: items 1-5 above. Rough edges: GarageBand can still crash right after launch under heavy load (a race we could not reproduce again after two fixes; `gb-quick.sh` restarts the app by itself); Hype cannot Save (export works); Photo Booth's eight face effects show nothing without a documented stub (`REEF_VISION_CENTRED_FACE=1`); Keynote cannot create a document. Not working: Voice Memos (a Catalyst app,
 needs UIKit), Freeform, iMovie.
 
 ## What existed before the event, and what was made at it

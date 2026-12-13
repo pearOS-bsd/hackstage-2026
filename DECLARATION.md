@@ -19,16 +19,15 @@ GarageBand support existed partly before (it did not run end to end); the other 
 | what | result |
 |---|---|
 | Reef Launcher (`tools/launcher/`): a window where a dropped `.app` is started | new tool |
-| GarageBand 10.4.15: loader fix (chained-fixup bind addend, as dyld does), CoreMIDI endpoints, real-time thread demotion, Time Manager timer thread, AppKit drawing focus (`focusView`) so the timeline draws, `presentError:` | piano track, recording and playback work; sound measured |
+| GarageBand 10.4.15: loader fix (chained-fixup bind addend, as dyld does), CoreMIDI endpoints, real-time thread demotion, a CoreAudio start that waits for the first IO cycle as on macOS, a fix in the retain/release bookkeeping of Reef's libobjc, Time Manager timer thread, AppKit drawing focus (`focusView`) so the timeline draws, `presentError:` | piano track, recording and playback work; sound measured |
 | Tumult Hype 4: socket bind, CFNetwork request URLs, legacy WebView DOM, popup windows (KWin placement), the demo script `tools/hype-demo.py` | document, shapes, timeline, HTML5 export; 20 s demo animation |
 | QuickTime Player: file arguments, AVFoundation fixes | plays mp4 and mov with sound |
-| Photo Booth: finish-launching order, Core Image, QuartzCore, AudioToolbox, Vision, ImageKit and more, a virtual camera | live preview, four effects, photos saved |
+| Photo Booth: finish-launching order, Core Image, QuartzCore, AudioToolbox, Vision, ImageKit and more, a virtual camera | live preview, 15 effects that can be switched live, photos saved; the slow effects (about one frame per second) were made parallel and fast |
 | Audio MIDI Setup, Stickies, and window-only starts of Digital Color Meter and ColorSync Utility: typed operator new/delete, AudioVideoBridging, AVRouting | Audio MIDI Setup shows the real sound devices |
 | Keynote / Pages / Numbers Creator Studio: StoreKit, Accounts, Dispatch, Combine, ImagePlayground, CoreText, AppIntents | start; Keynote reaches the theme chooser |
 | Demo scripts and two original compositions (`scripts/manea.py`, `scripts/trap.py`) | the demo menu `demo.sh` |
 
-Known gaps: GarageBand crashes at start in about 1 of 11 runs; Hype cannot save a document (export works); Photo Booth's
-preview is upside down; Keynote cannot create a document.
+Known gaps: GarageBand can still crash right after launch under heavy load (a crash in the autorelease pool of a worker thread that we could not reproduce again after the fixes above; the quick demo restarts the app by itself); Hype cannot save a document (export works); Keynote cannot create a document; Preview, Font Book and Grapher crash; the Photo Booth effects that need a face show nothing unless a documented stub is switched on.
 
 ## Third-party material
 
