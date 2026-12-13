@@ -35,10 +35,11 @@ header a{color:#2997ff;text-decoration:none}
 <div class="slide"><img src="slides/slide-18.jpg" alt="slide 18"></div>
 <div class="slide"><img src="slides/slide-19.jpg" alt="slide 19"></div>
 <div class="slide"><img src="slides/slide-20.jpg" alt="slide 20"></div>
+<div class="slide"><img src="slides/slide-21.jpg" alt="slide 21"></div>
 </div>
-<div class="count" id="count">1 / 20</div>
+<div class="count" id="count">1 / 21</div>
 <script>
-const rail=document.getElementById('rail'),count=document.getElementById('count'),n=20;
+const rail=document.getElementById('rail'),count=document.getElementById('count'),n=21;
 const cur=()=>Math.round(rail.scrollLeft/rail.clientWidth);
 rail.addEventListener('scroll',()=>{count.textContent=(cur()+1)+' / '+n});
 document.addEventListener('keydown',e=>{
